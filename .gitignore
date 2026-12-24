@@ -1,0 +1,20 @@
+# Build & IDE artifacts
+[Bb]in/
+[Oo]bj/
+.vs/
+artifacts/
+_release_build/
+*.user
+*.suo
+*.log
+
+# Test outputs & third-party audio references
+TestResults/
+_e2e_runs/
+tests/KspMissionControl.E2ETests/ReferenceAudio/
+protected_baseline.json
+
+# Downloaded models, caches & release archives
+models/
+ov_cache/
+*.zip
