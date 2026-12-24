@@ -1,45 +1,57 @@
-# Kerbal Mission Control
+# KerbalMissionControl
 
-Eine Mod für Kerbal Space Program, die Chatterer komplett ersetzt und Funksprüche live über die Intel NPU generiert.
+## English
 
-Ein kleiner Begleitprozess startet und schließt automatisch zusammen mit KSP. Während des Flugs liest die Mod Telemetriedaten wie Höhe, Geschwindigkeit, G Kraft, Treibstoff, Crew und CommNet Signal aus. Auf der Intel NPU erzeugt ein lokales Sprachmodell daraus passende Funksprüche auf Deutsch oder Englisch sowie einen spanischen Satz für die Sprachausgabe. Über einen Audiofilter mit Rückwärtssprache, Pitch, Funkbandpass, Rauschen und Quindar Piepton klingt das Ergebnis genau wie die Kerbals aus Chatterer. Unbemannte Sonden senden stattdessen Telemetrie Pings.
+Chatterer replacement for Kerbal Space Program that generates local radio chatter on the Intel NPU. Starts and closes automatically with KSP, needs no internet, and keeps everything inside GameData without writing to AppData.
 
-Die Oberfläche passt optisch zu ZTheme, bleibt kompakt und lässt sich über die Toolbar öffnen. Untertitel können jederzeit ein oder ausgeblendet und zwischen Deutsch und Englisch umgeschaltet werden.
+### What it does
 
-## Voraussetzungen
+A local C# companion process talks to KSP over a local socket, generates short mission control and crew lines with a local Qwen2.5 1.5B model on the Intel NPU, and converts them to reversed Kerbal audio with radio static and beep effects. Flight events like staging, orbit insertion, reentry, landing, or random part failures trigger matching announcements.
 
-1. Kerbal Space Program 1.12.5 oder KSP Retooled 1.13 auf Windows x64
-2. Intel Prozessor mit Intel NPU und aktuellem OpenVINO NPU Treiber
-3. Installierte `.NET 8` Desktop Runtime
-4. Die KSP Mods Harmony, ClickThroughBlocker und ToolbarControl im Ordner `GameData`
+### Requirements
 
-## Installation
+* Kerbal Space Program 1.12.x on Windows x64
+* Intel Core Ultra with Intel NPU and current NPU driver
+* About 1.5 GB free disk space for the full package
 
-Unter Releases gibt es zwei Pakete zum Herunterladen.
+### Installation
 
-### Komplettpaket mit Modellen
+1. Download KerbalMissionControl_v1.0.0_Full.zip from the Releases page
+2. Extract it so the folder `GameData\KerbalMissionControl` sits inside your KSP directory
+3. Start KSP
 
-1. `KerbalMissionControl_v1.0.0_Full.zip` herunterladen
-2. Den enthaltenen Ordner `GameData\KerbalMissionControl` direkt in dein KSP Verzeichnis entpacken
-3. Falls `GameData\Chatterer` noch vorhanden ist, diesen Ordner löschen
-4. KSP starten
+If you downloaded KerbalMissionControl_v1.0.0_Slim.zip instead, run `scripts\SetupModels.cmd` before starting KSP to download the OpenVINO models into `GameData\KerbalMissionControl\Companion\models`.
 
-### Schlankes Paket ohne Modelle
+### Usage
 
-1. `KerbalMissionControl_v1.0.0_Slim.zip` herunterladen
-2. Den enthaltenen Ordner `GameData\KerbalMissionControl` in dein KSP Verzeichnis entpacken
-3. Falls `GameData\Chatterer` noch vorhanden ist, diesen Ordner löschen
-4. Einmalig `GameData\KerbalMissionControl\SetupModels.cmd` per Doppelklick starten und warten, bis Sprachmodell und Stimmen geladen sind
-5. KSP starten
+Click the KMC icon in the stock toolbar during flight or at the Space Center to adjust volume, chatter interval, subtitle language DE or EN, cabin ambience, or trigger a test radio call. Text subtitles can be hidden in the settings.
 
-## Nutzung im Spiel
+## Deutsch
 
-Über das neue Symbol in der Toolbar öffnet sich das Menü. Dort kannst du die Sprache zwischen `DE` und `EN` wechseln, Untertitel ausblenden, Hintergrundfunk sowie Kabinenatmosphäre schalten, die Lautstärke anpassen und das Funkprotokoll aufklappen.
+Chatterer Ersatz für Kerbal Space Program, der lokalen Funkverkehr auf der Intel NPU erzeugt. Startet und schließt automatisch mit KSP, braucht kein Internet und legt alles komplett in GameData ab, ohne Dateien in AppData zu schreiben.
 
-## Selbst bauen
+### Was die Mod macht
 
-Mit installiertem `.NET 8` SDK lässt sich das Projekt im Hauptordner direkt über `dotnet build KspMissionControl.sln` kompilieren.
+Ein lokaler C# Companion Prozess verbindet sich per lokalem Socket mit KSP, erzeugt kurze Funksprüche für Mission Control und Crew über ein lokales Qwen2.5 1.5B Modell auf der Intel NPU und wandelt diese in rückwärts abgespielte Kerbal Sprache mit Funkrauschen und Pieptönen um. Flugereignisse wie Stufentrennung, Orbit, Wiedereintritt, Landung oder zufällige Defekte lösen passende Durchsagen aus.
 
-## Lizenz
+### Voraussetzungen
+
+* Kerbal Space Program 1.12.x unter Windows x64
+* Intel Core Ultra mit Intel NPU und aktuellem NPU Treiber
+* Etwa 1.5 GB freier Speicherplatz für das Komplettpaket
+
+### Installation
+
+1. KerbalMissionControl_v1.0.0_Full.zip von der Releases Seite herunterladen
+2. So entpacken, dass der Ordner `GameData\KerbalMissionControl` im KSP Hauptverzeichnis liegt
+3. KSP starten
+
+Falls stattdessen KerbalMissionControl_v1.0.0_Slim.zip heruntergeladen wurde, vor dem Start von KSP einmal `scripts\SetupModels.cmd` ausführen, damit die OpenVINO Modelle nach `GameData\KerbalMissionControl\Companion\models` geladen werden.
+
+### Nutzung
+
+Im Flug oder im Space Center auf das KMC Icon in der Toolbar klicken, um Lautstärke, Funkintervall, Untertitelsprache DE oder EN und Kabinenrauschen einzustellen oder einen Testfunkspruch auszulösen. Die Texteinblendung lässt sich in den Einstellungen ausblenden.
+
+## License
 
 MIT
