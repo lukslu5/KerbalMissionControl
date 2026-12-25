@@ -2,7 +2,7 @@
 
 ## English
 
-Chatterer replacement for Kerbal Space Program that generates local radio chatter on the Intel NPU. Starts and closes automatically with KSP, needs no internet, and keeps everything inside GameData without writing to AppData.
+Chatterer replacement for Kerbal Space Program that generates local radio chatter on the Intel NPU. Starts and closes automatically with KSP, needs no internet, and keeps everything inside GameData.
 
 ### What it does
 
@@ -28,7 +28,7 @@ Click the KMC icon in the stock toolbar during flight or at the Space Center to 
 
 ## Deutsch
 
-Chatterer Ersatz für Kerbal Space Program, der lokalen Funkverkehr auf der Intel NPU erzeugt. Startet und schließt automatisch mit KSP, braucht kein Internet und legt alles komplett in GameData ab, ohne Dateien in AppData zu schreiben.
+Chatterer Ersatz für Kerbal Space Program, der lokalen Funkverkehr auf der Intel NPU erzeugt. Startet und schließt automatisch mit KSP, braucht kein Internet und legt alles komplett in GameData ab.
 
 ### Was die Mod macht
 
