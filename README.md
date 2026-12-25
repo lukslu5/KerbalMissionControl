@@ -2,7 +2,7 @@
 
 ## English
 
-Chatterer replacement for Kerbal Space Program that generates local radio chatter on the Intel NPU. Starts and closes automatically with KSP, needs no internet, and keeps everything inside GameData.
+Chatterer replacement for Kerbal Space Program that generates local radio chatter on the Intel NPU. Starts and closes automatically with KSP, needs no internet, and keeps everything inside GameData without writing to AppData.
 
 ### What it does
 
@@ -20,7 +20,7 @@ A local C# companion process talks to KSP over a local socket, generates short m
 2. Extract it so the folder `GameData\KerbalMissionControl` sits inside your KSP directory
 3. Start KSP
 
-If you downloaded KerbalMissionControl_v1.0.0_Slim.zip instead, run `scripts\SetupModels.cmd` before starting KSP to download the OpenVINO models into `GameData\KerbalMissionControl\Companion\models`.
+If you downloaded KerbalMissionControl_v1.0.0_Slim.zip instead, extract it into your KSP directory first and then run `GameData\KerbalMissionControl\SetupModels.cmd` before starting KSP to download the OpenVINO models into `GameData\KerbalMissionControl\PluginData\Companion\models`.
 
 ### Usage
 
@@ -28,7 +28,7 @@ Click the KMC icon in the stock toolbar during flight or at the Space Center to 
 
 ## Deutsch
 
-Chatterer Ersatz für Kerbal Space Program, der lokalen Funkverkehr auf der Intel NPU erzeugt. Startet und schließt automatisch mit KSP, braucht kein Internet und legt alles komplett in GameData ab.
+Chatterer Ersatz für Kerbal Space Program, der lokalen Funkverkehr auf der Intel NPU erzeugt. Startet und schließt automatisch mit KSP, braucht kein Internet und legt alles komplett in GameData ab, ohne Dateien in AppData zu schreiben.
 
 ### Was die Mod macht
 
@@ -46,7 +46,7 @@ Ein lokaler C# Companion Prozess verbindet sich per lokalem Socket mit KSP, erze
 2. So entpacken, dass der Ordner `GameData\KerbalMissionControl` im KSP Hauptverzeichnis liegt
 3. KSP starten
 
-Falls stattdessen KerbalMissionControl_v1.0.0_Slim.zip heruntergeladen wurde, vor dem Start von KSP einmal `scripts\SetupModels.cmd` ausführen, damit die OpenVINO Modelle nach `GameData\KerbalMissionControl\Companion\models` geladen werden.
+Falls stattdessen KerbalMissionControl_v1.0.0_Slim.zip heruntergeladen wurde, nach dem Entpacken und vor dem Start von KSP einmal `GameData\KerbalMissionControl\SetupModels.cmd` ausführen, damit die OpenVINO Modelle nach `GameData\KerbalMissionControl\PluginData\Companion\models` geladen werden.
 
 ### Nutzung
 
